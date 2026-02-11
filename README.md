@@ -1,4 +1,4 @@
-# Human-AI Canvas
+# AI Canvas
 
 Interactive canvas for real-time human-AI collaboration on diagrams. Built with **CSN (Canvas Semantic Notation)**, a ~20 token/node intermediate format bridging AI-friendly Mermaid (~5 tok/node) and human-friendly Excalidraw (~100 tok/node).
 
