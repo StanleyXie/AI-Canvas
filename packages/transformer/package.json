@@ -1,0 +1,19 @@
+{
+  "name": "@canvas/transformer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@canvas/csn": "workspace:*",
+    "@canvas/shared": "workspace:*",
+    "@mermaid-js/parser": "^0.6.3",
+    "elkjs": "^0.11.0",
+    "fractional-indexing": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/dagre": "^0.7.53"
+  }
+}

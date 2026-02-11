@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "canvas": {
+    "direction": "TD",
+    "bounds": [
+      513,
+      840
+    ]
+  },
+  "nodes": {
+    "Human": {
+      "label": "Human User",
+      "shape": "rectangle",
+      "pos": [
+        225,
+        0
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "Web": {
+      "label": "Next.js App",
+      "shape": "rectangle",
+      "pos": [
+        225,
+        140
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "Core": {
+      "label": "Canvas Core",
+      "shape": "rectangle",
+      "pos": [
+        225,
+        280
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "Bus": {
+      "label": "Event Bus",
+      "shape": "rectangle",
+      "pos": [
+        358,
+        420
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "CSN": {
+      "label": "@canvas/csn",
+      "shape": "rectangle",
+      "pos": [
+        35,
+        740
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "Trans": {
+      "label": "@canvas/transformer",
+      "shape": "rectangle",
+      "pos": [
+        225,
+        740
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "Agent": {
+      "label": "@canvas/agent",
+      "shape": "rectangle",
+      "pos": [
+        358,
+        600
+      ],
+      "size": [
+        120,
+        60
+      ]
+    },
+    "CADS": {
+      "label": "CADS History",
+      "shape": "rectangle",
+      "pos": [
+        188,
+        420
+      ],
+      "size": [
+        120,
+        60
+      ]
+    }
+  },
+  "edges": {
+    "e1": {
+      "from": "Human",
+      "to": "Web",
+      "style": "solid",
+      "label": "Commands"
+    },
+    "e2": {
+      "from": "Web",
+      "to": "Core",
+      "style": "solid",
+      "label": "MCP/WS"
+    },
+    "e3": {
+      "from": "Core",
+      "to": "Bus",
+      "style": "solid",
+      "label": "Events"
+    },
+    "e4": {
+      "from": "Bus",
+      "to": "Agent",
+      "style": "solid",
+      "label": "Subscribe"
+    },
+    "e5": {
+      "from": "Agent",
+      "to": "Trans",
+      "style": "solid",
+      "label": "Mermaid"
+    },
+    "e6": {
+      "from": "Trans",
+      "to": "Core",
+      "style": "solid",
+      "label": "CSN"
+    },
+    "e7": {
+      "from": "Core",
+      "to": "CADS",
+      "style": "solid",
+      "label": "Snapshots"
+    }
+  },
+  "groups": {
+    "Packages": {
+      "label": "Packages",
+      "contains": [
+        "CSN",
+        "Trans",
+        "Agent"
+      ],
+      "pos": [
+        0,
+        560
+      ],
+      "size": [
+        513,
+        280
+      ]
+    }
+  }
+}

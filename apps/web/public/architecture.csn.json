@@ -1,0 +1,390 @@
+{
+  "version": "1.0",
+  "canvas": {
+    "direction": "LR",
+    "bounds": [
+      1520,
+      1120
+    ]
+  },
+  "nodes": {
+    "Chat": {
+      "label": "Chat Interface",
+      "shape": "rectangle",
+      "pos": [
+        80,
+        80
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "semantic": {
+        "color": "blue"
+      }
+    },
+    "Canvas": {
+      "label": "Excalidraw Canvas",
+      "shape": "rounded",
+      "pos": [
+        360,
+        80
+      ],
+      "size": [
+        210,
+        70
+      ],
+      "semantic": {
+        "color": "blue"
+      }
+    },
+    "History": {
+      "label": "Version History",
+      "shape": "rectangle",
+      "pos": [
+        680,
+        80
+      ],
+      "size": [
+        190,
+        70
+      ],
+      "semantic": {
+        "color": "blue"
+      }
+    },
+    "Orch": {
+      "label": "Agent Orchestrator",
+      "shape": "rounded",
+      "pos": [
+        80,
+        400
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "semantic": {
+        "color": "purple"
+      }
+    },
+    "Claude": {
+      "label": "Claude API",
+      "shape": "rectangle",
+      "pos": [
+        350,
+        330
+      ],
+      "size": [
+        140,
+        70
+      ],
+      "semantic": {
+        "color": "red"
+      }
+    },
+    "GPT": {
+      "label": "OpenAI API",
+      "shape": "rectangle",
+      "pos": [
+        350,
+        460
+      ],
+      "size": [
+        140,
+        70
+      ],
+      "semantic": {
+        "color": "red"
+      }
+    },
+    "Valid": {
+      "label": "Validation Loop",
+      "shape": "diamond",
+      "pos": [
+        80,
+        560
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    },
+    "CSN": {
+      "label": "CSN Document",
+      "shape": "rounded",
+      "pos": [
+        770,
+        400
+      ],
+      "size": [
+        160,
+        70
+      ],
+      "semantic": {
+        "color": "green"
+      }
+    },
+    "ExSnap": {
+      "label": "Excalidraw Snapshot",
+      "shape": "rounded",
+      "pos": [
+        1060,
+        340
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "semantic": {
+        "color": "green"
+      }
+    },
+    "MermaidP": {
+      "label": "Mermaid Parser",
+      "shape": "rectangle",
+      "pos": [
+        1060,
+        480
+      ],
+      "size": [
+        180,
+        70
+      ],
+      "semantic": {
+        "color": "green"
+      }
+    },
+    "ClaudeCode": {
+      "label": "Claude Code",
+      "shape": "rectangle",
+      "pos": [
+        80,
+        880
+      ],
+      "size": [
+        150,
+        70
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    },
+    "Cursor": {
+      "label": "Cursor IDE",
+      "shape": "rectangle",
+      "pos": [
+        80,
+        970
+      ],
+      "size": [
+        140,
+        70
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    },
+    "MCPSrv": {
+      "label": "MCP Server",
+      "shape": "rectangle",
+      "pos": [
+        380,
+        920
+      ],
+      "size": [
+        140,
+        70
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    },
+    "Tools": {
+      "label": "canvas_read / write",
+      "shape": "rounded",
+      "pos": [
+        680,
+        920
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    }
+  },
+  "edges": {
+    "e1": {
+      "from": "Chat",
+      "to": "Canvas",
+      "style": "solid"
+    },
+    "e2": {
+      "from": "Canvas",
+      "to": "History",
+      "style": "solid"
+    },
+    "e3": {
+      "from": "Orch",
+      "to": "Valid",
+      "style": "solid"
+    },
+    "e4": {
+      "from": "Orch",
+      "to": "Claude",
+      "style": "solid"
+    },
+    "e5": {
+      "from": "Orch",
+      "to": "GPT",
+      "style": "solid"
+    },
+    "e6": {
+      "from": "Valid",
+      "to": "Orch",
+      "style": "dashed",
+      "label": "retry"
+    },
+    "e7": {
+      "from": "CSN",
+      "to": "ExSnap",
+      "style": "solid"
+    },
+    "e8": {
+      "from": "MermaidP",
+      "to": "CSN",
+      "style": "solid"
+    },
+    "e9": {
+      "from": "ClaudeCode",
+      "to": "MCPSrv",
+      "style": "dotted"
+    },
+    "e10": {
+      "from": "Cursor",
+      "to": "MCPSrv",
+      "style": "dotted"
+    },
+    "e11": {
+      "from": "MCPSrv",
+      "to": "Tools",
+      "style": "solid"
+    },
+    "e12": {
+      "from": "Chat",
+      "to": "Orch",
+      "style": "solid",
+      "label": "NL prompt"
+    },
+    "e13": {
+      "from": "Canvas",
+      "to": "CSN",
+      "style": "solid",
+      "label": "edits"
+    },
+    "e14": {
+      "from": "Orch",
+      "to": "CSN",
+      "style": "solid",
+      "label": "generates"
+    },
+    "e15": {
+      "from": "Valid",
+      "to": "CSN",
+      "style": "solid",
+      "label": "valid"
+    },
+    "e16": {
+      "from": "MCPSrv",
+      "to": "CSN",
+      "style": "solid",
+      "label": "read/write"
+    }
+  },
+  "groups": {
+    "frontend": {
+      "label": "Frontend - Next.js",
+      "contains": [
+        "Chat",
+        "Canvas",
+        "History"
+      ],
+      "pos": [
+        30,
+        30
+      ],
+      "size": [
+        900,
+        170
+      ],
+      "semantic": {
+        "color": "blue"
+      }
+    },
+    "agent": {
+      "label": "Agent Layer",
+      "contains": [
+        "Orch",
+        "Valid",
+        "Claude",
+        "GPT"
+      ],
+      "pos": [
+        30,
+        270
+      ],
+      "size": [
+        530,
+        470
+      ],
+      "semantic": {
+        "color": "purple"
+      }
+    },
+    "core": {
+      "label": "Core - Transform Pipeline",
+      "contains": [
+        "CSN",
+        "ExSnap",
+        "MermaidP"
+      ],
+      "pos": [
+        630,
+        270
+      ],
+      "size": [
+        730,
+        340
+      ],
+      "semantic": {
+        "color": "green"
+      }
+    },
+    "ext": {
+      "label": "External - MCP",
+      "contains": [
+        "ClaudeCode",
+        "Cursor",
+        "MCPSrv",
+        "Tools"
+      ],
+      "pos": [
+        30,
+        810
+      ],
+      "size": [
+        950,
+        280
+      ],
+      "semantic": {
+        "color": "orange"
+      }
+    }
+  }
+}

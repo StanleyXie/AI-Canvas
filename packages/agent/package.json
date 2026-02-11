@@ -1,0 +1,31 @@
+{
+    "name": "@canvas/agent",
+    "version": "0.1.0",
+    "description": "AI agent adapters for diagram generation",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest",
+        "test:run": "vitest run"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^0.32.1",
+        "@canvas/csn": "workspace:*",
+        "@canvas/transformer": "workspace:*",
+        "@google/generative-ai": "^0.24.1",
+        "openai": "^4.77.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.5",
+        "typescript": "^5.7.3",
+        "vitest": "^3.0.7"
+    }
+}
