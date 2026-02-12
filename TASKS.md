@@ -41,6 +41,7 @@ apps/
 | T4.2 | Claude & OpenAI adapters | `agent/src/{claude,openai}.ts` | - |
 | T4.3 | Prompt engineering | `agent/src/prompts.ts` | 8 |
 | T4.4 | Validation loop | `agent/src/validate-loop.ts` | 5 |
+| T6.2 | CI/CD & Automated Releases | `.github/workflows/ci.yml` | - |
 
 **Total: 111 tests passing across 14 test files**
 
@@ -74,6 +75,19 @@ apps/
   - `packages/mcp-server/src/state.ts` - In-memory canvas state
 - **Dependencies**: `@modelcontextprotocol/sdk`, `@canvas/transformer`, `@canvas/agent`
 - **Depends on**: TASK-D
+
+### Wave 7 (Continuous Deployment & Distribution)
+
+#### TASK-G: Release Automation
+- **Status**: **IN PROGRESS**
+- **Completed**:
+  - GitHub Actions CI/CD pipeline (`ci.yml`)
+  - Automated Release tagging (`v1.0.0.X`)
+  - Release notes generation via `gh release`
+- **Remaining**:
+  - **Homebrew Publishing**: Requires a CLI entry point (binary or `bin` script).
+  - **NPM Distribution**: Requires setting up `@canvas` scope on NPM.
+  - **Vercel/Production Deployment**: Requires environment secret configuration.
 
 ## Key Files Reference
 
