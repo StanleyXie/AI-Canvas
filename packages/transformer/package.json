@@ -6,6 +6,11 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
   "dependencies": {
     "@canvas/csn": "workspace:*",
     "@canvas/shared": "workspace:*",
@@ -14,6 +19,8 @@
     "fractional-indexing": "^3.2.0"
   },
   "devDependencies": {
-    "@types/dagre": "^0.7.53"
+    "@types/dagre": "^0.7.53",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
   }
 }
