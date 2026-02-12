@@ -1,18 +1,24 @@
-name: CI
+name: CI/CD
 
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -36,13 +42,33 @@ jobs:
 
   release:
     needs: build-and-test
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Create Release Placeholder
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Build and Tests passed. Ready for release."
-          # Add actual release steps here (e.g., semantic-release, npm publish, or docker build)
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION.${{ github.run_number }}"
+          echo "Creating release $TAG"
+          gh release create "$TAG" \
+            --title "Release $TAG" \
+            --generate-notes \
+            --latest
+
+      # Placeholder for Brew Publishing
+      # This requires a CLI binary or a specified formula repository.
+      - name: Brew Publishing Placeholder
+        run: |
+          echo "GitHub Release created. To enable Homebrew publishing:"
+          echo "1. Define a 'bin' entry in package.json"
+          echo "2. Add a step to push a new Formula to your homebrew-tap repo."
+          # example: gh workflow run -R StanleyXie/homebrew-tap update-formula.yml -f version=${{ steps.meta.outputs.version }}
